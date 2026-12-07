@@ -1,0 +1,9 @@
+node_modules/
+server/node_modules/
+.env
+*.exe
+*.o
+*.obj
+.vcs/
+_cpp_test_sandbox/
+vcs

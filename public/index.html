@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VCS // C++ Version Control Sandbox</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="brand">VCS<span class="brand-accent">::cpp</span></span>
+      <span class="subtitle">Git-Style Version Control System · Live C++ Binary Sandbox</span>
+    </div>
+    <div class="topbar-actions">
+      <span class="session-badge" id="sessionBadge">sandbox: ...</span>
+      <button class="btn btn-secondary" id="archBtn" type="button">Architecture</button>
+      <button class="btn btn-danger" id="resetBtn" type="button">Reset Sandbox</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Panel: Sandbox File Explorer & Editor -->
+    <section class="panel panel-files">
+      <div class="panel-header">
+        <h2>Sandbox Files</h2>
+        <button class="btn btn-small" id="newFileBtn" type="button">+ New File</button>
+      </div>
+
+      <ul class="file-list" id="fileList"></ul>
+
+      <div class="editor-box">
+        <div class="editor-header">
+          <span id="activeFileName">Select a file to edit</span>
+          <div class="editor-actions">
+            <button class="btn btn-small" id="stageFileBtn" type="button" disabled>Stage</button>
+            <button class="btn btn-small btn-primary" id="saveFileBtn" type="button" disabled>Save</button>
+            <button class="btn btn-small btn-danger" id="deleteFileBtn" type="button" disabled>Delete</button>
+          </div>
+        </div>
+        <textarea id="fileEditor" spellcheck="false" placeholder="Select a file from the list or create a new one..." disabled></textarea>
+      </div>
+    </section>
+
+    <!-- Center Panel: Interactive C++ Terminal -->
+    <section class="panel panel-terminal">
+      <div class="panel-header">
+        <h2>Interactive C++ CLI</h2>
+        <span class="head-pill" id="headPill">HEAD: (uninitialized)</span>
+      </div>
+
+      <div class="quick-commands">
+        <button class="chip" data-cmd="vcs init" type="button">vcs init</button>
+        <button class="chip" data-cmd="vcs add ." type="button">vcs add .</button>
+        <button class="chip" data-cmd="vcs status" type="button">vcs status</button>
+        <button class="chip" data-cmd='vcs commit -m "Snapshot update"' type="button">vcs commit</button>
+        <button class="chip" data-cmd="vcs log" type="button">vcs log</button>
+      </div>
+
+      <div class="terminal-output" id="terminalOutput"></div>
+
+      <form class="terminal-form" id="terminalForm">
+        <span class="prompt-sign">$</span>
+        <input
+          id="cmdInput"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder='Type a command (e.g., vcs init, vcs add ., vcs commit -m "v1")'
+        />
+        <button class="btn btn-primary" type="submit">Run</button>
+      </form>
+    </section>
+
+    <!-- Right Panel: Commit Linked List Visualizer -->
+    <section class="panel panel-history">
+      <div class="panel-header">
+        <h2>Commit Linked List</h2>
+        <span class="count-pill" id="commitCount">0 nodes</span>
+      </div>
+
+      <div class="staged-strip" id="stagedStrip">
+        <span class="strip-label">Staging (.vcs/staging):</span>
+        <span class="strip-value" id="stagedSummary">empty</span>
+      </div>
+
+      <div class="commit-chain" id="commitChain">
+        <div class="empty-state">
+          Run <code>vcs init</code>, stage files with <code>vcs add .</code>, and commit to build the singly linked list.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="archDialog" class="arch-dialog">
+    <div class="dialog-header">
+      <h3>Internal C++ Architecture</h3>
+      <button class="btn btn-small" id="closeArchBtn" type="button">Close</button>
+    </div>
+    <div class="dialog-body">
+      <p>Every command in this terminal executes the compiled C++ <code>vcs</code> binary inside an isolated temporary directory for your browser session.</p>
+      <ul>
+        <li><strong>CommitList (Singly Linked List):</strong> Maintains <code>head_</code> and <code>tail_</code> pointers for <code>O(1)</code> tail insertions, persisted in <code>.vcs/commits.meta</code>.</li>
+        <li><strong>8-Char HashUtil:</strong> Applies 64-bit FNV-1a + avalanche mixing over parent hash, timestamp, message, and staged manifest to generate unique 8-char hex IDs.</li>
+        <li><strong>Low-Level File I/O:</strong> Uses 64 KB binary streaming buffers (<code>std::ifstream</code> / <code>std::ofstream</code>) and recursive directory traversal to store complete deterministic snapshots under <code>.vcs/commits/&lt;hash&gt;/</code>.</li>
+        <li><strong>Deterministic Rollback:</strong> Clears working files (preserving <code>.vcs/</code>) and recursively restores the target commit directory.</li>
+      </ul>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

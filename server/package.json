@@ -1,0 +1,13 @@
+{
+  "name": "vcs-cpp-web-demo",
+  "version": "1.0.0",
+  "description": "Web sandbox server connecting an interactive terminal UI to the C++ Version Control System binary.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/test_api.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
