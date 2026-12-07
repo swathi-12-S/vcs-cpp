@@ -4,7 +4,7 @@ A Git-style Version Control System engineered in **C++14** using a custom singly
 
 ## Live Demo
 
-- **Live Web Sandbox:** *(Pending Docker deployment on Render / Hugging Face Spaces — see deployment steps below)*
+- **Live Web Sandbox:** [https://vcs-cpp.onrender.com/](https://vcs-cpp.onrender.com/) *(Free Render instance may take ~30s to wake after inactivity)*
 
 ## Application Preview
 
